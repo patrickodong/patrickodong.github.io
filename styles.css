@@ -1,78 +1,196 @@
 /* ==================================================
-   Research collaborations and supervision
+   Academic and industry collaboration cards
    ================================================== */
 
-#collaborations .skills-grid {
-    margin-bottom: 28px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.collaboration-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-top: 20px;
+    margin-bottom: 30px;
 }
 
-#collaborations .skill-card {
+.collaboration-card {
     display: flex;
     flex-direction: column;
 
-    border-top: 3px solid var(--secondary);
     background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 3px 12px rgba(20, 45, 76, 0.07);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
-#collaborations .skill-card h3 {
-    font-size: 1.05rem;
-    margin-bottom: 8px;
-}
+.collaboration-card:hover {
+    transform: translateY(-4px);
 
-#collaborations .skill-card .metadata {
-    font-size: 0.85rem;
-    color: var(--secondary);
-}
-
-#collaborations .skill-card .publication-link {
-    align-self: flex-start;
-    margin-top: auto;
-}
-
-#collaborations .detail-content > .status {
-    margin-bottom: 12px;
-}
-
-#collaborations .detail-content h3 {
-    margin-top: 10px;
-}
-
-#collaborations .statistics {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-#collaborations .stat-card strong {
-    font-size: 1.65rem;
+    box-shadow: 0 8px 22px rgba(20, 45, 76, 0.12);
 }
 
 
-/* Education supervision details */
+/* Institution photographs */
 
-#education details {
-    margin-top: 15px;
-    margin-bottom: 12px;
+.collaboration-image {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 16 / 10;
+
+    object-fit: cover;
+    object-position: center;
+
+    background: #eef2f6;
+
+    border-bottom: 1px solid var(--border);
 }
 
-#education details li {
-    margin-bottom: 15px;
+
+/* Product photographs and company graphics */
+
+.collaboration-image.product-image {
+    object-fit: contain;
+
+    padding: 10px;
+
+    background: #ffffff;
 }
 
-#education details li:last-child {
+
+/* Card content */
+
+.collaboration-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    padding: 18px;
+
+    gap: 9px;
+}
+
+.collaboration-content h3 {
+    color: var(--primary);
+
+    font-size: 1.08rem;
+    font-weight: 650;
+    line-height: 1.4;
+
     margin-bottom: 0;
 }
 
+.collaboration-content .metadata {
+    font-size: 0.85rem;
 
-/* Mobile layout */
+    color: var(--muted);
+
+    margin-bottom: 0;
+}
+
+.collaboration-content p {
+    text-align: left;
+
+    font-size: 0.9rem;
+    line-height: 1.65;
+
+    margin-bottom: 4px;
+}
+
+
+/* Collaboration category */
+
+.collaboration-type {
+    align-self: flex-start;
+
+    display: inline-block;
+
+    font-size: 0.72rem;
+    font-weight: 600;
+
+    color: var(--secondary);
+    background: var(--light-blue);
+
+    border: 1px solid #d8e5f1;
+    border-radius: 4px;
+
+    padding: 4px 8px;
+
+    margin-bottom: 5px;
+}
+
+
+/* Institution links */
+
+.collaboration-content .publication-link {
+    align-self: flex-start;
+
+    margin-top: auto;
+}
+
+
+/* ==================================================
+   Tablet layout
+   ================================================== */
+
+@media (max-width: 900px) {
+
+    .collaboration-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 15px;
+    }
+
+}
+
+
+/* ==================================================
+   Mobile layout
+   ================================================== */
 
 @media (max-width: 600px) {
 
-    #collaborations .skills-grid {
+    .collaboration-grid {
         grid-template-columns: 1fr;
+
+        gap: 18px;
     }
 
-    #collaborations .statistics {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .collaboration-image {
+        aspect-ratio: 16 / 9;
+    }
+
+    .collaboration-content {
+        padding: 16px;
+    }
+
+    .collaboration-content h3 {
+        font-size: 1.05rem;
+    }
+
+}
+
+
+/* ==================================================
+   Accessibility
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .collaboration-card {
+        transition: none;
+    }
+
+    .collaboration-card:hover {
+        transform: none;
     }
 
 }
